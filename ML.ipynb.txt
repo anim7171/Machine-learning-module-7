@@ -1,0 +1,800 @@
+{
+  "nbformat": 4,
+  "nbformat_minor": 0,
+  "metadata": {
+    "colab": {
+      "provenance": []
+    },
+    "kernelspec": {
+      "name": "python3",
+      "display_name": "Python 3"
+    },
+    "language_info": {
+      "name": "python"
+    }
+  },
+  "cells": [
+    {
+      "cell_type": "code",
+      "execution_count": null,
+      "metadata": {
+        "id": "gFwuRWDNn1nu"
+      },
+      "outputs": [],
+      "source": []
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "Question 1: What is a Decision Tree, and how does it work in the context of\n",
+        "classification?\n",
+        "\n",
+        "\n"
+      ],
+      "metadata": {
+        "id": "VKtPWgCPpgdH"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [],
+      "metadata": {
+        "id": "k7P4FPo5n8ea"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "A **Decision Tree** is a supervised machine learning algorithm used for both **classification** and **regression** tasks. However, in the context of **classification**, a Decision Tree is specifically used to predict a categorical outcome based on a series of feature-based decisions.\n",
+        "\n",
+        "### How It Works:\n",
+        "\n",
+        "In classification, the decision tree splits data into subsets based on the input features, with the goal of organizing the data in a way that each final subset (or **leaf node**) corresponds to a single class label.\n",
+        "\n",
+        "1. **Root Node**: The tree begins with a single root node, which represents the entire dataset. This root node is split based on the feature that best separates the data into distinct categories (classes). The \"best\" split is usually determined using criteria like **Gini Impurity**, **Information Gain** (using Entropy), or **Chi-square** tests.\n",
+        "\n",
+        "2. **Splitting**: At each node, the dataset is split based on a feature value. The algorithm looks for the feature that best separates the data into different classes. The splitting continues recursively, creating child nodes.\n",
+        "\n",
+        "3. **Decision Nodes**: These are nodes where the data is split based on the values of a feature. Each decision node represents a test or question about one of the features.\n",
+        "\n",
+        "4. **Leaf Nodes**: The leaf nodes are the final decision points of the tree. Each leaf node corresponds to a predicted class label. Once the data reaches the leaf node, it is classified according to the majority class in that node.\n",
+        "\n",
+        "5. **Stopping Criterion**: The splitting process stops when one of the following happens:\n",
+        "\n",
+        "   * All samples in a node belong to the same class.\n",
+        "      * There are no more features left to split on.\n",
+        "         * A predefined depth or maximum number of nodes is reached.\n",
+        "            * The data is too small to be further split.\n",
+        "\n",
+        "            ### Example:\n",
+        "\n",
+        "            Suppose you're classifying whether an email is **spam** or **not spam**. A simple decision tree might start with a question like, \"Does the email contain the word 'free'?\" If yes, it might move to another node asking, \"Is the email length greater than 500 words?\" Each node would continue splitting based on different keywords or email features until it finally classifies the email as **spam** or **not spam** at the leaf node.\n",
+        "\n",
+        "            ### Key Points:\n",
+        "\n",
+        "            * **Interpretability**: Decision Trees are easy to visualize and interpret, making them great for understanding the decision-making process of the model.\n",
+        "            * **Overfitting**: Decision Trees are prone to overfitting, especially if they grow too deep. This means they can model noise in the data rather than general patterns. Techniques like **pruning**, where you cut branches that don't provide significant improvements, are used to combat this.\n",
+        "            * **Advantages**:\n",
+        "\n",
+        "              * Handles both numerical and categorical data.\n",
+        "                * Easy to understand and interpret.\n",
+        "                  * No need for feature scaling or normalization.\n",
+        "                  * **Disadvantages**:\n",
+        "\n",
+        "                    * Sensitive to noisy data.\n",
+        "                      * Prone to overfitting without proper regularization.\n",
+        "\n",
+        "                      Would you like to dive deeper into any specific part of how decision trees are built or how they work in practice?\n",
+        "                      \n",
+        "\n",
+        "\n",
+        "\n"
+      ],
+      "metadata": {
+        "id": "Mf0dSAmHoteT"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "\n",
+        "Question 2: Explain the concepts of Gini Impurity and Entropy as impurity measures.\n",
+        "How do they impact the splits in a Decision Tree?\n",
+        "\n"
+      ],
+      "metadata": {
+        "id": "Car6fM1gpyp7"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "### **Gini Impurity** and **Entropy** are both **impurity measures** used to assess the quality of splits in a decision tree during classification. They help in deciding which feature to split on at each node of the tree. The goal of these measures is to minimize the impurity at each node, leading to a more pure (or homogenous) classification in the leaf nodes.\n",
+        "\n",
+        "Let’s break down each one:\n",
+        "\n",
+        "---\n",
+        "\n",
+        "### **1. Gini Impurity:**\n",
+        "\n",
+        "**Gini Impurity** measures how often a randomly selected element from the set would be incorrectly classified if it were randomly labeled according to the distribution of labels in the node.\n",
+        "\n",
+        "#### Formula:\n",
+        "\n",
+        "The Gini impurity for a node $t$ is defined as:\n",
+        "\n",
+        "$$\n",
+        "\\text{Gini}(t) = 1 - \\sum_{i=1}^{C} p_i^2\n",
+        "$$\n",
+        "\n",
+        "Where:\n",
+        "\n",
+        "* $C$ is the number of classes (e.g., 2 for binary classification).\n",
+        "* $p_i$ is the proportion of elements belonging to class $i$ in the node.\n",
+        "\n",
+        "#### How It Works:\n",
+        "\n",
+        "* **Gini Impurity ranges from 0 to 1:**\n",
+        "\n",
+        "  * **0** means perfect purity (all elements belong to one class).\n",
+        "    * **1** indicates maximum impurity (the classes are distributed as evenly as possible).\n",
+        "\n",
+        "      If the Gini impurity is low, it means that most of the data in that node is from a single class, which is ideal for classification.\n",
+        "\n",
+        "      #### Example:\n",
+        "\n",
+        "      Consider a node with 10 elements: 8 of class A and 2 of class B.\n",
+        "\n",
+        "      * Proportion for class A = $\\frac{8}{10} = 0.8$\n",
+        "      * Proportion for class B = $\\frac{2}{10} = 0.2$\n",
+        "\n",
+        "      The Gini impurity would be:\n",
+        "\n",
+        "      $$\n",
+        "      \\text{Gini} = 1 - (0.8^2 + 0.2^2) = 1 - (0.64 + 0.04) = 1 - 0.68 = 0.32\n",
+        "      $$\n",
+        "\n",
+        "      Thus, a Gini impurity of 0.32 indicates some impurity, but the node is still fairly pure.\n",
+        "\n",
+        "      #### Impact on Splits:\n",
+        "\n",
+        "      * **Lower Gini Impurity**: The decision tree algorithm tries to find the feature that results in the lowest Gini impurity for the resulting child nodes. This results in a more homogenous split, where most of the data in each child node belong to a single class.\n",
+        "\n",
+        "      ---\n",
+        "\n",
+        "      ### **2. Entropy (Information Gain):**\n",
+        "\n",
+        "      **Entropy** measures the amount of disorder or randomness in the data at a given node. In the context of decision trees, **information gain** (the reduction in entropy) is used to guide the tree’s decision about where to split.\n",
+        "\n",
+        "      #### Formula:\n",
+        "\n",
+        "      The entropy of a node $t$ is given by:\n",
+        "\n",
+        "      $$\n",
+        "      \\text{Entropy}(t) = - \\sum_{i=1}^{C} p_i \\log_2(p_i)\n",
+        "      $$\n",
+        "\n",
+        "      Where:\n",
+        "\n",
+        "      * $C$ is the number of classes.\n",
+        "      * $p_i$ is the proportion of elements belonging to class $i$ in the node.\n",
+        "\n",
+        "      #### How It Works:\n",
+        "\n",
+        "      * **Entropy ranges from 0 to $\\log_2(C)$**:\n",
+        "\n",
+        "        * **0** means perfect purity (all elements belong to one class).\n",
+        "          * **Higher values of entropy** correspond to more mixed nodes, with a higher degree of uncertainty in predicting the class.\n",
+        "\n",
+        "            The goal is to reduce entropy, leading to a more pure node.\n",
+        "\n",
+        "            #### Example:\n",
+        "\n",
+        "            For the same example as before (10 elements, 8 of class A, and 2 of class B):\n",
+        "\n",
+        "            * Proportion for class A = $0.8$\n",
+        "            * Proportion for class B = $0.2$\n",
+        "\n",
+        "            The entropy would be:\n",
+        "\n",
+        "            $$\n",
+        "            \\text{Entropy} = - (0.8 \\log_2 0.8 + 0.2 \\log_2 0.2) \\approx - (0.8 \\times (-0.3219) + 0.2 \\times (-2.3219)) \\approx 0.7219\n",
+        "            $$\n",
+        "\n",
+        "            Thus, an entropy of approximately 0.72 indicates that there is some randomness in the data, but the node is not fully impure.\n",
+        "\n",
+        "            #### Impact on Splits:\n",
+        "\n",
+        "            * **Higher Entropy**: The decision tree algorithm seeks to split nodes in a way that reduces entropy. It tries to make splits that result in child nodes with lower entropy (i.e., higher purity).\n",
+        "\n",
+        "              The **Information Gain** is defined as the reduction in entropy when the data is split on a particular feature. The feature that provides the highest information gain is chosen for the split. This is the difference between the entropy of the parent node and the weighted average entropy of the child nodes.\n",
+        "\n",
+        "              ---\n",
+        "\n",
+        "              ### **Comparison and Impact on Splits:**\n",
+        "\n",
+        "              * **Gini Impurity vs. Entropy**:\n",
+        "\n",
+        "                * Both measures aim to minimize impurity, but they differ in how they calculate it.\n",
+        "                  * **Gini Impurity** tends to be more sensitive to imbalances in class distribution, meaning it might favor splits that make the classes more homogenous faster.\n",
+        "                    * **Entropy** is more sensitive to the distribution of classes and works by quantifying the disorder in the data.\n",
+        "\n",
+        "                      **For binary classification:**\n",
+        "\n",
+        "                        * Both measures will usually give similar results, but Gini tends to prefer slightly purer nodes in practice.\n",
+        "\n",
+        "                          **In practice:**\n",
+        "\n",
+        "                            * Decision Trees using **Gini Impurity** tend to be faster to compute because Gini only requires the square of the class probabilities, whereas Entropy involves logarithmic calculations.\n",
+        "                            * **Impact on Splits**:\n",
+        "\n",
+        "                              * **Gini Impurity**: The algorithm will tend to choose splits that produce a higher proportion of pure nodes. It is a bit more \"greedy\" in how it makes splits, focusing on creating nodes that are very concentrated on a particular class.\n",
+        "                                * **Entropy**: The algorithm will prefer splits that result in nodes with the least randomness (or disorder). It takes a bit more \"care\" in trying to reduce uncertainty at each decision point.\n",
+        "\n",
+        "                                ---\n",
+        "\n",
+        "                                ### **Summary:**\n",
+        "\n",
+        "                                * **Gini Impurity** is a measure of how impure a node is, with lower values indicating more homogenous data.\n",
+        "                                * **Entropy** measures the level of disorder or uncertainty in a node, aiming to reduce that uncertainty.\n",
+        "                                * Both measures guide the decision tree algorithm in choosing the best feature to split on by calculating how well a split reduces impurity (Gini) or disorder (Entropy).\n",
+        "\n",
+        "                                Would you like to see a specific example of how the algorithm uses these measures in practice, or perhaps a visual representation?\n",
+        "                                "
+      ],
+      "metadata": {
+        "id": "Y7qZZxJ5p-2Y"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "Question 3: What is the difference between Pre-Pruning and Post-Pruning in Decision\n",
+        "Trees? Give one practical advantage of using each"
+      ],
+      "metadata": {
+        "id": "v_i2qWulqGsG"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "**Difference between Pre-Pruning and Post-Pruning in Decision Trees (In Short):**\n",
+        "\n",
+        "| **Aspect**       | **Pre-Pruning**                                                           | **Post-Pruning**                          |\n",
+        "| ---------------- | ------------------------------------------------------------------------- | ----------------------------------------- |\n",
+        "| **When Applied** | During tree construction                                                  | After full tree is built                  |\n",
+        "| **How It Works** | Stops tree growth early (based on criteria like depth, min samples, etc.) | Removes branches from fully grown tree    |\n",
+        "| **Goal**         | Prevent overfitting early                                                 | Simplify and generalize after overfitting |\n",
+        "\n",
+        "---\n",
+        "\n",
+        "### **Practical Advantage of Each:**\n",
+        "\n",
+        "* **Pre-Pruning:**\n",
+        "  *Faster training time* — because it avoids growing unnecessary branches.\n",
+        "\n",
+        "  * **Post-Pruning:**\n",
+        "    *Better generalization* — allows the model to learn fully, then simplifies to reduce overfitting.\n",
+        "\n",
+        "    Let me know if you want visual examples or code!\n",
+        "    "
+      ],
+      "metadata": {
+        "id": "68BRvWx1qTt7"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "Question 4: What is Information Gain in Decision Trees, and why is it important for\n",
+        "choosing the best split?"
+      ],
+      "metadata": {
+        "id": "nNDXEYGXqgFr"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "Information Gain is the reduction in uncertainty (entropy) of the target variable after splitting the dataset based on a feature.\n",
+        "\n",
+        "Why important? It helps select the feature that best separates the data, ensuring more accurate and efficient decision tree splits.\n"
+      ],
+      "metadata": {
+        "id": "VKaHQJvCrHvy"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "Question 5: What are some common real-world applications of Decision Trees, and\n",
+        "what are their main advantages and limitations?"
+      ],
+      "metadata": {
+        "id": "6yqut6IBraWn"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "**Real-world applications of Decision Trees**:\n",
+        "\n",
+        "* **Business**: Customer segmentation, credit risk analysis, churn prediction.\n",
+        "* **Healthcare**: Disease diagnosis, treatment recommendation.\n",
+        "* **Finance**: Loan approval, fraud detection.\n",
+        "* **Marketing**: Targeted advertising, product recommendations.\n",
+        "\n",
+        "advantages:\n",
+        "\n",
+        "* Easy to understand and interpret.\n",
+        "* Handles both numerical and categorical data.\n",
+        "* Requires little data preprocessing.\n",
+        "* Works well for small to medium datasets.\n",
+        "\n",
+        "**Limitations**:\n",
+        "\n",
+        "* Prone to overfitting (especially deep trees).\n",
+        "* Can be unstable (small data changes → different tree).\n",
+        "* Biased towards features with many levels.\n",
+        "* Less accurate compared to ensemble methods like Random Forests or Gradient Boosted Trees.\n"
+      ],
+      "metadata": {
+        "id": "yVUW-Wwxrb4d"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "ataset Info:\n",
+        "● Iris Dataset for classification tasks (sklearn.datasets.load_iris() or\n",
+        "provided CSV).\n",
+        "● Boston Housing Dataset for regression tasks\n",
+        "(sklearn.datasets.load_boston() or provided CSV)."
+      ],
+      "metadata": {
+        "id": "wCxpqfVerhZX"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        " Iris Dataset (Classification)\n",
+        "\n",
+        "* **Source**: `sklearn.datasets.load_iris()`\n",
+        "* **Features**: 4 (sepal length, sepal width, petal length, petal width)\n",
+        "* **Target**: 3 classes of iris flowers (Setosa, Versicolor, Virginica)\n",
+        "* **Task**: **Classification** → Predict flower species based on measurements.\n",
+        "\n",
+        "---\n",
+        "\n",
+        "### 🏡 **Boston Housing Dataset (Regression)**\n",
+        "\n",
+        "* **Source**: `sklearn.datasets.load_boston()` (⚠️ deprecated in latest scikit-learn; alternative: `fetch_openml(name=\"boston\")`)\n",
+        "* **Features**: 13 (like crime rate, number of rooms, tax rate, etc.)\n",
+        "* **Target**: Median house value in \\$1000s\n",
+        "* **Task**: **Regression** → Predict house prices based on neighborhood attributes.\n",
+        "\n",
+        "👉 Iris is for **classification**, Boston Housing is for **regression**.\n",
+        "\n",
+        "\n"
+      ],
+      "metadata": {
+        "id": "yUI1nnOirqMf"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "Question 6: Write a Python program to:\n",
+        "● Load the Iris Dataset\n",
+        "● Train a Decision Tree Classifier using the Gini criterion\n",
+        "● Print the model’s accuracy and feature importances"
+      ],
+      "metadata": {
+        "id": "2Am2bhmmr1d9"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "# Import libraries\n",
+        "from sklearn.datasets import load_iris\n",
+        "from sklearn.tree import DecisionTreeClassifier\n",
+        "from sklearn.model_selection import train_test_split\n",
+        "from sklearn.metrics import accuracy_score\n",
+        "\n",
+        "# Load the Iris dataset\n",
+        "iris = load_iris()\n",
+        "X, y = iris.data, iris.target\n",
+        "\n",
+        "# Split into training and testing sets (80-20 split)\n",
+        "X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)\n",
+        "\n",
+        "# Train Decision Tree Classifier with Gini criterion\n",
+        "clf = DecisionTreeClassifier(criterion='gini', random_state=42)\n",
+        "clf.fit(X_train, y_train)\n",
+        "\n",
+        "# Predict and calculate accuracy\n",
+        "y_pred = clf.predict(X_test)\n",
+        "accuracy = accuracy_score(y_test, y_pred)\n",
+        "\n",
+        "# Print results\n",
+        "print(\"Decision Tree Accuracy:\", accuracy)\n",
+        "print(\"Feature Importances:\")\n",
+        "for feature, importance in zip(iris.feature_names, clf.feature_importances_):\n",
+        "    print(f\"{feature}: {importance:.4f}\")\n",
+        "    "
+      ],
+      "metadata": {
+        "id": "QK1nrnpRsAJT"
+      }
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "# Import libraries\n",
+        "from sklearn.datasets import load_iris\n",
+        "from sklearn.tree import DecisionTreeClassifier\n",
+        "from sklearn.model_selection import train_test_split\n",
+        "from sklearn.metrics import accuracy_score\n",
+        "\n",
+        "# Load the Iris dataset\n",
+        "iris = load_iris()\n",
+        "X, y = iris.data, iris.target\n",
+        "\n",
+        "# Split into training and testing sets (80-20 split)\n",
+        "X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)\n",
+        "\n",
+        "# Train Decision Tree Classifier with Gini criterion\n",
+        "clf = DecisionTreeClassifier(criterion='gini', random_state=42)\n",
+        "clf.fit(X_train, y_train)\n",
+        "\n",
+        "# Predict and calculate accuracy\n",
+        "y_pred = clf.predict(X_test)\n",
+        "accuracy = accuracy_score(y_test, y_pred)\n",
+        "\n",
+        "# Print results\n",
+        "print(\"Decision Tree Accuracy:\", accuracy)\n",
+        "print(\"Feature Importances:\")\n",
+        "for feature, importance in zip(iris.feature_names, clf.feature_importances_):\n",
+        "    print(f\"{feature}: {importance:.4f}\")\n"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "vLZHTT2ksc3N",
+        "outputId": "79883eee-ead9-4ef9-a258-ca298db83803"
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Decision Tree Accuracy: 1.0\n",
+            "Feature Importances:\n",
+            "sepal length (cm): 0.0000\n",
+            "sepal width (cm): 0.0167\n",
+            "petal length (cm): 0.9061\n",
+            "petal width (cm): 0.0772\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "Question 7: Write a Python program to:\n",
+        "● Load the Iris Dataset\n",
+        "● Train a Decision Tree Classifier with max_depth=3 and compare its accuracy to\n",
+        "a fully-grown tree."
+      ],
+      "metadata": {
+        "id": "bZo9GTuhsi__"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [],
+      "metadata": {
+        "id": "xz6SkvyhspLf"
+      }
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "# Load the Iris dataset\n",
+        "iris = load_iris()\n",
+        "X, y = iris.data, iris.target\n",
+        "\n",
+        "# Split into training and testing sets (80-20 split)\n",
+        "X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)\n",
+        "\n",
+        "# Train a fully-grown Decision Tree Classifier\n",
+        "clf_full = DecisionTreeClassifier(criterion='gini', random_state=42)\n",
+        "clf_full.fit(X_train, y_train)\n",
+        "\n",
+        "# Predict and calculate accuracy for the fully-grown tree\n",
+        "y_pred_full = clf_full.predict(X_test)\n",
+        "accuracy_full = accuracy_score(y_test, y_pred_full)\n",
+        "\n",
+        "# Train a Decision Tree Classifier with max_depth=3\n",
+        "clf_pruned = DecisionTreeClassifier(criterion='gini', max_depth=3, random_state=42)\n",
+        "clf_pruned.fit(X_train, y_train)\n",
+        "\n",
+        "# Predict and calculate accuracy for the pruned tree\n",
+        "y_pred_pruned = clf_pruned.predict(X_test)\n",
+        "accuracy_pruned = accuracy_score(y_test, y_pred_pruned)\n",
+        "\n",
+        "# Print results\n",
+        "print(\"Accuracy of Fully-Grown Decision Tree:\", accuracy_full)\n",
+        "print(\"Accuracy of Decision Tree with max_depth=3:\", accuracy_pruned)"
+      ],
+      "metadata": {
+        "id": "7qfqUy28sqwA",
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "outputId": "0dfab13d-2953-4f0e-fa1b-e1463745878a"
+      },
+      "execution_count": 4,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Accuracy of Fully-Grown Decision Tree: 1.0\n",
+            "Accuracy of Decision Tree with max_depth=3: 1.0\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [],
+      "metadata": {
+        "id": "A_hkrHqFsMCE"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "Question 8: Write a Python program to:\n",
+        "● Load the California Housing dataset from sklearn\n",
+        "● Train a Decision Tree Regressor\n",
+        "● Print the Mean Squared Error (MSE) and feature importances"
+      ],
+      "metadata": {
+        "id": "HC1Av-f7tFa2"
+      }
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "# Import libraries\n",
+        "from sklearn.datasets import fetch_california_housing\n",
+        "from sklearn.tree import DecisionTreeRegressor\n",
+        "from sklearn.model_selection import train_test_split\n",
+        "from sklearn.metrics import mean_squared_error\n",
+        "\n",
+        "# Load the California Housing dataset\n",
+        "california_housing = fetch_california_housing()\n",
+        "X, y = california_housing.data, california_housing.target\n",
+        "\n",
+        "# Split into training and testing sets (80-20 split)\n",
+        "X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)\n",
+        "\n",
+        "# Train Decision Tree Regressor\n",
+        "regressor = DecisionTreeRegressor(random_state=42)\n",
+        "regressor.fit(X_train, y_train)\n",
+        "\n",
+        "# Predict and calculate Mean Squared Error (MSE)\n",
+        "y_pred = regressor.predict(X_test)\n",
+        "mse = mean_squared_error(y_test, y_pred)\n",
+        "\n",
+        "# Print results\n",
+        "print(\"Decision Tree Regressor MSE:\", mse)\n",
+        "print(\"Feature Importances:\")\n",
+        "for feature, importance in zip(california_housing.feature_names, regressor.feature_importances_):\n",
+        "    print(f\"{feature}: {importance:.4f}\")"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "kLICo6FStIkW",
+        "outputId": "b83ed0e9-b4ed-4933-9db3-a8f6b21e5c24"
+      },
+      "execution_count": 5,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Decision Tree Regressor MSE: 0.495235205629094\n",
+            "Feature Importances:\n",
+            "MedInc: 0.5285\n",
+            "HouseAge: 0.0519\n",
+            "AveRooms: 0.0530\n",
+            "AveBedrms: 0.0287\n",
+            "Population: 0.0305\n",
+            "AveOccup: 0.1308\n",
+            "Latitude: 0.0937\n",
+            "Longitude: 0.0829\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "Question 9: Write a Python program to:\n",
+        "● Load the Iris Dataset\n",
+        "● Tune the Decision Tree’s max_depth and min_samples_split u"
+      ],
+      "metadata": {
+        "id": "ZsZod42wtQqg"
+      }
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "# Import libraries\n",
+        "from sklearn.datasets import load_iris\n",
+        "from sklearn.tree import DecisionTreeClassifier\n",
+        "from sklearn.model_selection import train_test_split, GridSearchCV\n",
+        "\n",
+        "# Load the Iris dataset\n",
+        "iris = load_iris()\n",
+        "X, y = iris.data, iris.target\n",
+        "\n",
+        "# Split into training and testing sets (80-20 split)\n",
+        "X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)\n",
+        "\n",
+        "# Define the parameter grid to tune\n",
+        "param_grid = {\n",
+        "    'max_depth': [None, 2, 3, 5, 10],\n",
+        "    'min_samples_split': [2, 5, 10, 20]\n",
+        "}\n",
+        "\n",
+        "# Create a Decision Tree Classifier\n",
+        "clf = DecisionTreeClassifier(random_state=42)\n",
+        "\n",
+        "# Perform GridSearchCV\n",
+        "grid_search = GridSearchCV(clf, param_grid, cv=5) # Using 5-fold cross-validation\n",
+        "grid_search.fit(X_train, y_train)\n",
+        "\n",
+        "# Print the best parameters and the best score\n",
+        "print(\"Best parameters:\", grid_search.best_params_)\n",
+        "print(\"Best cross-validation accuracy:\", grid_search.best_score_)\n",
+        "\n",
+        "# Evaluate the best model on the test set\n",
+        "best_clf = grid_search.best_estimator_\n",
+        "test_accuracy = best_clf.score(X_test, y_test)\n",
+        "print(\"Test set accuracy with best parameters:\", test_accuracy)"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "stC2CJ9MtfEl",
+        "outputId": "0c55c85a-6336-47d9-dff3-fa914a282f2d"
+      },
+      "execution_count": 6,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Best parameters: {'max_depth': None, 'min_samples_split': 2}\n",
+            "Best cross-validation accuracy: 0.9416666666666668\n",
+            "Test set accuracy with best parameters: 1.0\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "Question 10: Imagine you’re working as a data scientist for a healthcare company that\n",
+        "wants to predict whether a patient has a certain disease. You have a large dataset with\n",
+        "mixed data types and some missing values.\n",
+        "Explain the step-by-step process you would follow to:\n",
+        "● Handle the missing values\n",
+        "● Encode the categorical features\n",
+        "● Train a Decision Tree model\n",
+        "● Tune its hyperparameters\n",
+        "● Evaluate its performance\n",
+        "And describe what business value this model could provide in the real-world\n",
+        "setting."
+      ],
+      "metadata": {
+        "id": "7QaDL4YPtmZ8"
+      }
+    },
+    {
+      "cell_type": "code",
+      "source": [],
+      "metadata": {
+        "id": "Nl-uOID3twc1"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "2508baf2"
+      },
+      "source": [
+        "Here's a step-by-step process for handling missing values, encoding categorical features, training, tuning, and evaluating a Decision Tree model for your healthcare scenario, along with the potential business value:\n",
+        "\n",
+        "**Step-by-Step Process:**\n",
+        "\n",
+        "1.  **Understand the Data and Problem:**\n",
+        "    *   Thoroughly understand the dataset: its features (including data types and potential ranges), the target variable (disease presence), and the context of the data collection.\n",
+        "    *   Clarify the business objective: What is the desired outcome of predicting this disease? Early diagnosis? Risk stratification? Resource allocation?\n",
+        "\n",
+        "2.  **Handle Missing Values:**\n",
+        "    *   **Identify Missing Data:** Determine which features have missing values and the extent of missingness.\n",
+        "    *   **Choose Imputation Strategy:** Select an appropriate method based on the data type and the nature of the missingness. Common strategies include:\n",
+        "        *   **Mean/Median Imputation:** For numerical features, replacing missing values with the mean or median of the non-missing values. (Simple, but can distort distributions).\n",
+        "        *   **Mode Imputation:** For categorical features, replacing missing values with the most frequent category.\n",
+        "        *   **K-Nearest Neighbors (KNN) Imputation:** Using the values of k nearest neighbors to estimate the missing value. (Can be more accurate but computationally more expensive).\n",
+        "        *   **Regression Imputation:** Building a model to predict the missing values based on other features.\n",
+        "        *   **Removing Rows/Columns:** If a feature or sample has a very high percentage of missing values, it might be better to remove it (use cautiously to avoid data loss).\n",
+        "    *   **Implement Imputation:** Apply the chosen strategy (or a combination of strategies) to fill in the missing values. It's good practice to perform this *after* splitting the data to avoid data leakage from the test set.\n",
+        "\n",
+        "3.  **Encode Categorical Features:**\n",
+        "    *   **Identify Categorical Features:** Determine which features are categorical (nominal or ordinal).\n",
+        "    *   **Choose Encoding Method:** Select an appropriate encoding method based on the nature of the categorical data:\n",
+        "        *   **One-Hot Encoding:** Creates binary (0 or 1) columns for each category. Suitable for nominal features where there is no inherent order.\n",
+        "        *   **Label Encoding:** Assigns a unique integer to each category. Suitable for ordinal features where there is a meaningful order. Use with caution in Decision Trees as it can imply a false sense of order.\n",
+        "        *   **Target Encoding:** Encodes categories based on the target variable's mean for that category. (Can be powerful but also prone to overfitting).\n",
+        "    *   **Implement Encoding:** Apply the chosen method to convert categorical features into a numerical format that the Decision Tree can use. Again, perform this *after* splitting the data to avoid data leakage.\n",
+        "\n",
+        "4.  **Split the Dataset:**\n",
+        "    *   Split the preprocessed dataset into training, validation (optional but recommended for tuning), and testing sets. A common split is 70/15/15 or 80/20 (train/test). `train_test_split` from scikit-learn is useful here.\n",
+        "\n",
+        "5.  **Train a Decision Tree Model:**\n",
+        "    *   Initialize a `DecisionTreeClassifier` from scikit-learn.\n",
+        "    *   Train the model on the training data (`X_train`, `y_train`).\n",
+        "\n",
+        "6.  **Tune Hyperparameters:**\n",
+        "    *   **Identify Important Hyperparameters:** Key hyperparameters for Decision Trees include `max_depth`, `min_samples_split`, `min_samples_leaf`, `criterion` (gini or entropy), and `max_features`.\n",
+        "    *   **Define Parameter Grid/Distribution:** Create a range of values or a distribution to search over for each hyperparameter.\n",
+        "    *   **Choose Tuning Method:**\n",
+        "        *   **Grid Search:** Exhaustively searches over all possible combinations in the defined grid. (Guaranteed to find the best combination in the grid but can be computationally expensive).\n",
+        "        *   **Random Search:** Randomly samples combinations from the defined distributions. (More efficient for large search spaces).\n",
+        "    *   **Implement Tuning:** Use `GridSearchCV` or `RandomizedSearchCV` with cross-validation on the training (and potentially validation) set to find the best combination of hyperparameters that maximizes a chosen metric (e.g., accuracy, precision, recall, F1-score – the best metric depends on the business problem and class imbalance).\n",
+        "\n",
+        "7.  **Evaluate Model Performance:**\n",
+        "    *   **Choose Evaluation Metrics:** Select appropriate metrics based on the classification problem and the business goal. For disease prediction, key metrics often include:\n",
+        "        *   **Accuracy:** Overall correct predictions. (Might be misleading with imbalanced classes).\n",
+        "        *   **Precision:** Of the predicted positive cases, how many were actually positive? (Important if false positives are costly).\n",
+        "        *   **Recall (Sensitivity):** Of the actual positive cases, how many were correctly identified? (Crucial for disease detection – minimizing false negatives).\n",
+        "        *   **F1-Score:** Harmonic mean of precision and recall.\n",
+        "        *   **ROC AUC:** Area under the Receiver Operating Characteristic curve. (Measures the model's ability to distinguish between classes).\n",
+        "        *   **Confusion Matrix:** Provides a detailed breakdown of true positives, true negatives, false positives, and false negatives.\n",
+        "    *   **Evaluate on Test Set:** Use the *tuned* model (the one with the best hyperparameters) to make predictions on the unseen test set (`X_test`).\n",
+        "    *   **Calculate Metrics:** Compute the chosen evaluation metrics based on the predictions (`y_pred`) and the actual values (`y_test`).\n",
+        "\n",
+        "**Business Value in a Real-World Healthcare Setting:**\n",
+        "\n",
+        "A Decision Tree model for predicting disease presence can provide significant business value:\n",
+        "\n",
+        "*   **Early Intervention and Improved Patient Outcomes:** Identifying patients at high risk of a disease early can allow for timely interventions, potentially preventing disease progression, reducing severity, and improving recovery rates. This translates to better patient health and quality of life.\n",
+        "*   **Resource Optimization:** The model can help healthcare providers allocate resources (like screening programs, specialized staff, or equipment) more effectively by focusing on high-risk individuals. This can lead to cost savings and improved efficiency.\n",
+        "*   **Personalized Treatment Plans:** By understanding the features that contribute to the prediction, healthcare professionals can potentially tailor treatment plans to individual patients based on their predicted risk profile.\n",
+        "*   **Reduced Healthcare Costs:** Early diagnosis and targeted interventions can prevent more expensive treatments required for advanced stages of a disease. Optimizing resource allocation also contributes to cost reduction.\n",
+        "*   **Informed Decision-Making:** The interpretable nature of Decision Trees can help clinicians and administrators understand the factors influencing disease risk, leading to more informed clinical and operational decisions.\n",
+        "*   **Risk Stratification:** The model can stratify patients into different risk categories (e.g., low, medium, high risk), allowing for differentiated care pathways and monitoring strategies.\n",
+        "*   **Proactive Healthcare:** Moving from a reactive approach (treating the disease after it appears) to a proactive one (identifying and managing risk before onset).\n",
+        "\n",
+        "In summary, a Decision Tree model, when properly developed and validated, can be a valuable tool in healthcare for improving patient care, optimizing operations, and ultimately contributing to better health outcomes and cost-effectiveness."
+      ]
+    }
+  ]
+}
